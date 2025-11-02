@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigación - Eficacia de la TC en Tumores Hepáticos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a5276;
+            --secondary: #2980b9;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #000000;
+            --azul-borde: #b3d9ff;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #4a90e2 0%, #87CEEB 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--azul-borde);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .membrete-principal {
+            background: var(--azul-borde);
+            color: var(--text);
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+            min-height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 3px solid #000000;
+        }
+        
+        .membrete-texto {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+            max-width: 800px;
+        }
+        
+        .membrete-linea {
+            font-size: 1.4em;
+            line-height: 1.4;
+            color: var(--text);
+        }
+        
+        .membrete-institucion {
+            font-size: 2.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .membrete-investigacion {
+            font-size: 1.8em;
+            margin-top: 20px;
+            padding: 15px 30px;
+            background: #99ccff;
+            border-radius: 10px;
+            display: inline-block;
+            color: var(--text);
+            font-weight: bold;
+            border: 2px solid #000000;
+        }
+        
+        .section {
+            padding: 30px;
+            border-bottom: 2px solid #8cc1ff;
+        }
+        
+        .section-title {
+            background: #99ccff;
+            color: var(--text);
+            padding: 15px 20px;
+            margin: -30px -30px 20px -30px;
+            font-size: 1.4em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 5px solid var(--secondary);
+            border-bottom: 2px solid #000000;
+        }
+        
+        .section-title i {
+            font-size: 1.2em;
+            color: var(--text);
+        }
+        
+        .card {
+            background: #b3d9ff;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border: 1px solid #8cc1ff;
+        }
+        
+        .card h3 {
+            color: var(--text);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h3 i {
+            color: var(--text);
+        }
+        
+        .poster-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .poster-image {
+            max-width: 100%;
+            max-height: 600px;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 2px solid #000000;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            background: white;
+        }
+        
+        .poster-image:hover {
+            transform: scale(1.02);
+        }
+
+        .poster-fallback {
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            background: linear-gradient(135deg, #b3d9ff, #99ccff);
+            margin: 0 auto;
+            border-radius: 10px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            font-size: 1.2em;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            border: 2px solid #000000;
+        }
+        
+        .poster-fallback i {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        
+        .zoom-notice {
+            margin-top: 10px;
+            font-style: italic;
+            color: var(--text);
+            font-size: 0.9em;
+        }
+
+        .file-check {
+            margin: 10px 0;
+            padding: 10px;
+            background: #ffeb3b;
+            border-radius: 5px;
+            border: 1px solid #ffc107;
+            font-size: 0.9em;
+        }
+        
+        /* Modal para zoom */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            margin-top: 2%;
+            border-radius: 10px;
+            box-shadow: 0 0 30px rgba(255,255,255,0.3);
+        }
+        
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .close:hover {
+            color: #bbb;
+        }
+        
+        .abstract {
+            font-size: 1.1em;
+            line-height: 1.8;
+            text-align: justify;
+            color: var(--text);
+        }
+        
+        .abstract p {
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+        
+        .qr-section {
+            text-align: center;
+            padding: 40px;
+            background: #99ccff;
+            color: var(--text);
+            border-top: 3px solid #000000;
+        }
+        
+        #qrCode {
+            margin: 20px auto;
+            border: 10px solid #000000;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            background: white;
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-placeholder {
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+        
+        .titulo-principal {
+            text-align: center;
+            padding: 40px 20px;
+            background: #99ccff;
+            color: var(--text);
+            margin: 0 -30px;
+            border-bottom: 3px solid #000000;
+        }
+        
+        .titulo-principal h2 {
+            font-size: 2.2em;
+            line-height: 1.3;
+            max-width: 900px;
+            margin: 0 auto;
+            color: var(--text);
+            font-weight: bold;
+        }
+
+        .domain-info {
+            background: #e3f2fd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #2196f3;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 20px;
+            }
+            
+            .poster-image {
+                max-height: 400px;
+            }
+            
+            .titulo-principal h2 {
+                font-size: 1.6em;
+            }
+            
+            .membrete-institucion {
+                font-size: 2em;
+            }
+            
+            .membrete-linea {
+                font-size: 1.1em;
+            }
+            
+            .membrete-investigacion {
+                font-size: 1.3em;
+            }
+            
+            .membrete-principal {
+                padding: 30px 15px;
+                min-height: 300px;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+                max-height: 95%;
+            }
+            
+            .close {
+                font-size: 30px;
+                top: 10px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- MEMBRETE PRINCIPAL -->
+        <div class="membrete-principal">
+            <div class="membrete-texto">
+                <div class="membrete-institucion">Universidad De Carabobo</div>
+                <div class="membrete-linea">Facultad De Ciencias De La Salud</div>
+                <div class="membrete-linea">Escuela de Salud Pública y Desarrollo Social</div>
+                <div class="membrete-linea">Departamento de Salud Pública</div>
+                <div class="membrete-investigacion">Trabajo de Investigación - Imagenología</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 1: TÍTULO DEL PROYECTO -->
+        <div class="section">
+            <div class="titulo-principal">
+                <h2>EFICACIA DE LA TC EN EL MONITOREO POST-EMBOLIZACIÓN POR HEMODINAMIA DE TUMORES HEPÁTICOS MALIGNOS</h2>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2: PÓSTER -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-image"></i>
+                PÓSTER DE LA INVESTIGACIÓN
+            </div>
+            <div class="poster-container">
+                <!-- Información sobre el dominio -->
+                <div class="domain-info">
+                    <strong>⚠️ Para ver esta página en la web:</strong> Necesitas subir todos los archivos a un servicio de hosting como GitHub Pages, Netlify, o comprar un dominio.
+                </div>
+
+                <!-- IMAGEN DEL PÓSTER CON MÚLTIPLES INTENTOS -->
+                <img src="poster.jpg" 
+                     alt="Póster de Investigación - Eficacia de la TC en Tumores Hepáticos" 
+                     class="poster-image" 
+                     id="posterImg"
+                     onerror="tryNextImage(this)">
+                
+                <!-- Fallback en caso de que la imagen no cargue -->
+                <div class="poster-fallback" id="posterFallback">
+                    <i class="fas fa-file-image"></i>
+                    <p>EL PÓSTER NO SE PUEDE CARGAR</p>
+                    <p style="font-size: 0.8em; margin-top: 10px;">Verifique que la imagen esté en la carpeta correcta</p>
+                    
+                    <div class="file-check">
+                        <strong>Archivos probados:</strong>
+                        <div id="triedFiles"></div>
+                    </div>
+                </div>
+                
+                <p class="zoom-notice">Haz clic en la imagen para ver en tamaño completo</p>
+                
+                <p style="margin-top: 15px; font-style: italic; color: var(--text);">Póster presentado en el evento científico</p>
+            </div>
+        </div>
+
+        <!-- Modal para zoom -->
+        <div id="posterModal" class="modal">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img class="modal-content" id="modalImg">
+        </div>
+
+        <!-- SECCIÓN 3: RESUMEN DEL TRABAJO -->
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-file-alt"></i>
+                RESUMEN DEL TRABAJO
+            </div>
+            <div class="abstract">
+                <div class="card">
+                    <h3><i class="fas fa-microscope"></i> Monitoreo de la Eficacia de la Tomografía Computarizada Post-Quimioembolización en Carcinoma Hepatocelular</h3>
+                    <p>Esta tesis doctoral se enfoca en la evaluación exhaustiva del valor y la eficacia de la Tomografía Computarizada (TC) en el monitoreo de pacientes sometidos a Quimioembolización Transarterial (TACE) para el tratamiento del Carcinoma Hepatocelular (CHC). El análisis se basó en una muestra consolidada de la literatura que incluyó a 2.795 pacientes, en su mayoría varones (más del 83%), con una edad media de aproximadamente 60 años. El estudio tuvo como objetivo principal consolidar los hallazgos esenciales, determinar la precisión diagnóstica y establecer la efectividad de la TC como herramienta de vigilancia y pronóstico.</p>
+                    
+                    <p>La investigación demostró que la TC es crucial tanto en la fase de planificación como en el seguimiento. Específicamente, la TC 3D resultó ser fundamental para la detección de la arteria nutricia que irriga el tumor y la identificación de anatomías vasculares variantes, lo cual es crítico para el éxito técnico de la TACE. De hecho, se confirmó que las imágenes de TC previas al procedimiento tienen la capacidad de predecir resultados de supervivencia, especialmente en el caso de tumores pequeños. Esta planificación detallada permite a los radiólogos intervencionistas reducir significativamente el tiempo del procedimiento y la exposición del paciente a la radiación y al contraste.</p>
+                    
+                    <p>En términos de rendimiento diagnóstico, la TC exhibe una alta sensibilidad y especificidad en el monitoreo post-embolización. Al evaluar las diferentes fases (venosa y arterial con contraste), la especificidad alcanzó un notable 100% en tres de las cuatro fases analizadas. Las técnicas avanzadas, como la combinación de TACE con Tomografía de Haz Cónico (CBCT), demostraron ser seguras y efectivas, incrementando la tasa de detección de arterias alimentadoras con sensibilidades superiores al 90%. La efectividad general de esta aproximación se reflejó en una tasa de éxito técnico del 100% y en una respuesta completa del 82,9% de los pacientes al mes de la realización del procedimiento.</p>
+                    
+                    <p>Finalmente, el monitoreo con TC es esencial para la identificación oportuna de complicaciones, un aspecto vital para el pronóstico. El estudio señaló que la Quimioembolización con Microesferas Liberadoras de Fármacos (DEB-TACE) se asocia con mayor toxicidad y dolor que la TACE convencional. Las principales complicaciones post-TACE, como el absceso hepático, el hemoperitoneo y la pancreatitis (con una incidencia global del 4,9%), deben ser vigiladas. En conclusión, la TC se posiciona como una herramienta altamente precisa, efectiva y disponible que optimiza la planificación, asegura el éxito técnico de la TACE y garantiza el seguimiento coste-efectivo y el buen pronóstico a largo plazo de los pacientes con CHC.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN QR -->
+        <div class="qr-section">
+            <h2 style="color: var(--text);">Comparte esta Investigación</h2>
+            <p style="color: var(--text);">Escanea el código QR para acceder a esta página desde cualquier dispositivo</p>
+            <div id="qrCode">
+                <div class="qr-placeholder" id="qrPlaceholder">
+                    Cargando QR...
+                </div>
+            </div>
+            <p style="margin-top: 15px; color: var(--text);"><small>URL de acceso directo a la investigación</small></p>
+            <div class="domain-info">
+                <strong>🔗 Para que el QR funcione:</strong> Esta página debe estar publicada en internet con una URL pública.
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Investigación Grupo 2.4 Imagenología. Todos los derechos reservados.</p>
+            <p style="margin-top: 10px; font-size: 0.8em;">Proyecto de investigación sobre la eficacia de la TC en el monitoreo post-embolización por hemodinamia de tumores hepáticos malignos</p>
+        </footer>
+    </div>
+
+    <!-- Script para generar QR automáticamente -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script>
+        // Lista de posibles nombres de archivo para el póster
+        const possiblePosterNames = [
+            'poster.jpg',
+            'Poster de investigación imagenologia.jpg',
+            'poster.png',
+            'Poster.jpg',
+            'imagen-poster.jpg',
+            'poster-imagenologia.jpg',
+            'Poster Versión Final trabajo de investigación grupo 2.4 imagenologia_page-1.jpg'
+        ];
+
+        let currentImageIndex = 0;
+        const triedFiles = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            generateQRCode();
+            startImageDetection();
+        });
+
+        // Función para generar QR code
+        function generateQRCode() {
+            const qrCodeElement = document.getElementById('qrCode');
+            const qrPlaceholder = document.getElementById('qrPlaceholder');
+            const currentUrl = window.location.href;
+            
+            // Limpiar el contenedor
+            qrCodeElement.innerHTML = '';
+            
+            // Verificar si estamos en un servidor web o local
+            if (currentUrl.startsWith('http')) {
+                QRCode.toCanvas(qrCodeElement, currentUrl, {
+                    width: 160,
+                    margin: 2,
+                    color: {
+                        dark: '#000000',
+                        light: '#FFFFFF'
+                    }
+                }, function (error) {
+                    if (error) {
+                        console.error('Error generando QR:', error);
+                        qrPlaceholder.innerHTML = 'Error al generar QR<br><small>La página necesita estar en internet</small>';
+                    }
+                });
+            } else {
+                qrPlaceholder.innerHTML = '⚠️ QR no disponible<br><small>Sube la página a internet</small>';
+            }
+        }
+
+        // Función para detectar y cargar la imagen correcta
+        function startImageDetection() {
+            const posterImg = document.getElementById('posterImg');
+            const fallback = document.getElementById('posterFallback');
+            
+            // Intentar cargar la primera imagen
+            tryNextImage(posterImg);
+        }
+
+        // Función para probar diferentes imágenes
+        function tryNextImage(imgElement) {
+            const fallback = document.getElementById('posterFallback');
+            const triedFilesElement = document.getElementById('triedFiles');
+            
+            if (currentImageIndex < possiblePosterNames.length) {
+                const nextImage = possiblePosterNames[currentImageIndex];
+                triedFiles.push(nextImage);
+                triedFilesElement.innerHTML = triedFiles.map(file => `• ${file}`).join('<br>');
+                
+                imgElement.src = nextImage;
+                currentImageIndex++;
+            } else {
+                // Si se probaron todas las imágenes, mostrar el fallback
+                imgElement.style.display = 'none';
+                fallback.style.display = 'flex';
+            }
+        }
+
+        // Funciones para el modal de zoom
+        function openModal(img) {
+            const modal = document.getElementById("posterModal");
+            const modalImg = document.getElementById("modalImg");
+            modal.style.display = "block";
+            modalImg.src = img.src;
+        }
+
+        function closeModal() {
+            document.getElementById("posterModal").style.display = "none";
+        }
+
+        // Cerrar modal al hacer clic fuera de la imagen
+        window.onclick = function(event) {
+            const modal = document.getElementById("posterModal");
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Verificar si la imagen cargó correctamente
+        window.addEventListener('load', function() {
+            const posterImg = document.getElementById('posterImg');
+            posterImg.onload = function() {
+                // Si la imagen carga, ocultar el fallback
+                document.getElementById('posterFallback').style.display = 'none';
+            };
+        });
+    </script>
+</body>
+</html>
